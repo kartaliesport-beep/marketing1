@@ -1,0 +1,274 @@
+{
+  "entities": {
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Trusted admin role assignment document keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "description": "Verified administrator email." },
+        "grantedAt": { "type": "string", "format": "date-time", "description": "Server timestamp." }
+      },
+      "required": ["email", "grantedAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "EzyYo user profile with PII isolated to owner and admin reads.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "photoUrl": { "type": "string" },
+        "roleLabel": { "type": "string", "enum": ["USER", "SELLER", "ADMIN"] },
+        "sellerStatus": { "type": "string", "enum": ["NONE", "PENDING", "APPROVED", "REJECTED"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "displayName", "email", "roleLabel", "sellerStatus", "createdAt", "updatedAt"]
+    },
+    "Address": {
+      "title": "Address",
+      "description": "Saved delivery address under a user profile.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "fullName": { "type": "string" },
+        "phone": { "type": "string" },
+        "city": { "type": "string" },
+        "district": { "type": "string" },
+        "addressLine": { "type": "string" },
+        "defaultAddress": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "fullName", "phone", "city", "district", "addressLine", "defaultAddress", "createdAt", "updatedAt"]
+    },
+    "CartItem": {
+      "title": "CartItem",
+      "description": "Item inside the authenticated user's cart.",
+      "type": "object",
+      "properties": {
+        "productId": { "type": "string" },
+        "title": { "type": "string" },
+        "sellerId": { "type": "string" },
+        "storeName": { "type": "string" },
+        "unitPrice": { "type": "number" },
+        "oldPrice": { "type": "number" },
+        "quantity": { "type": "integer" },
+        "imageKey": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "freeShipping": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["productId", "title", "sellerId", "storeName", "unitPrice", "oldPrice", "quantity", "imageKey", "freeShipping", "createdAt", "updatedAt"]
+    },
+    "FavoriteItem": {
+      "title": "FavoriteItem",
+      "description": "Saved favorite product reference.",
+      "type": "object",
+      "properties": {
+        "productId": { "type": "string" },
+        "title": { "type": "string" },
+        "price": { "type": "number" },
+        "oldPrice": { "type": "number" },
+        "imageKey": { "type": "string" },
+        "storeName": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["productId", "title", "price", "oldPrice", "imageKey", "storeName", "createdAt"]
+    },
+    "RecentlyViewed": {
+      "title": "RecentlyViewed",
+      "description": "Recently viewed product entry.",
+      "type": "object",
+      "properties": {
+        "productId": { "type": "string" },
+        "viewedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["productId", "viewedAt"]
+    },
+    "AppNotification": {
+      "title": "AppNotification",
+      "description": "Order status and campaign notifications for a user.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "message": { "type": "string" },
+        "type": { "type": "string", "enum": ["ORDER", "CAMPAIGN", "SYSTEM"] },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "message", "type", "read", "createdAt"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Marketplace category managed by admins.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "iconKey": { "type": "string" },
+        "sortOrder": { "type": "integer" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "iconKey", "sortOrder", "active", "createdAt", "updatedAt"]
+    },
+    "Banner": {
+      "title": "Banner",
+      "description": "Campaign hero banner managed by admins.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "subtitle": { "type": "string" },
+        "badge": { "type": "string" },
+        "imageKey": { "type": "string" },
+        "categoryId": { "type": "string" },
+        "sortOrder": { "type": "integer" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "subtitle", "badge", "imageKey", "categoryId", "sortOrder", "active", "createdAt", "updatedAt"]
+    },
+    "Store": {
+      "title": "Store",
+      "description": "Seller store application and approved storefront.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "category": { "type": "string" },
+        "city": { "type": "string" },
+        "taxNumber": { "type": "string" },
+        "rating": { "type": "number" },
+        "followerCount": { "type": "integer" },
+        "commissionRate": { "type": "number" },
+        "status": { "type": "string", "enum": ["PENDING", "APPROVED", "REJECTED", "SUSPENDED"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "name", "description", "category", "city", "rating", "followerCount", "commissionRate", "status", "createdAt", "updatedAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Marketplace product listing owned by a seller or admin.",
+      "type": "object",
+      "properties": {
+        "sellerId": { "type": "string" },
+        "storeId": { "type": "string" },
+        "storeName": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "categoryId": { "type": "string" },
+        "categoryName": { "type": "string" },
+        "price": { "type": "number" },
+        "oldPrice": { "type": "number" },
+        "stock": { "type": "integer" },
+        "rating": { "type": "number" },
+        "reviewCount": { "type": "integer" },
+        "imageKey": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "shippingInfo": { "type": "string" },
+        "freeShipping": { "type": "boolean" },
+        "bestSeller": { "type": "boolean" },
+        "newArrival": { "type": "boolean" },
+        "flashDeal": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["ACTIVE", "INACTIVE"] },
+        "tags": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["sellerId", "storeId", "storeName", "title", "description", "categoryId", "categoryName", "price", "oldPrice", "stock", "rating", "reviewCount", "imageKey", "shippingInfo", "freeShipping", "bestSeller", "newArrival", "flashDeal", "status", "tags", "createdAt", "updatedAt"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Verified user product review.",
+      "type": "object",
+      "properties": {
+        "productId": { "type": "string" },
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "rating": { "type": "integer" },
+        "comment": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["productId", "userId", "userName", "rating", "comment", "createdAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer marketplace order without storing card numbers or CVV.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "customerName": { "type": "string" },
+        "sellerIds": { "type": "array" },
+        "items": { "type": "array" },
+        "subtotal": { "type": "number" },
+        "shippingFee": { "type": "number" },
+        "discountAmount": { "type": "number" },
+        "couponCode": { "type": "string" },
+        "totalAmount": { "type": "number" },
+        "paymentMethod": { "type": "string", "enum": ["CARD_TEST", "IYZICO_READY", "PAYTR_READY", "SHOPIER_READY", "WIRE_TRANSFER"] },
+        "paymentRef": { "type": "string" },
+        "cardLast4": { "type": "string" },
+        "shippingAddressText": { "type": "string" },
+        "status": { "type": "string", "enum": ["PENDING", "PREPARING", "SHIPPED", "DELIVERED", "CANCELLED", "RETURN_REQUESTED"] },
+        "trackingCode": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "customerName", "sellerIds", "items", "subtotal", "shippingFee", "discountAmount", "totalAmount", "paymentMethod", "paymentRef", "shippingAddressText", "status", "trackingCode", "createdAt", "updatedAt"]
+    },
+    "Coupon": {
+      "title": "Coupon",
+      "description": "Marketplace promotional discount coupon.",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string" },
+        "discountPercent": { "type": "integer" },
+        "minOrderAmount": { "type": "number" },
+        "maxDiscountAmount": { "type": "number" },
+        "expiresLabel": { "type": "string" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["code", "discountPercent", "minOrderAmount", "maxDiscountAmount", "expiresLabel", "active", "createdAt", "updatedAt"]
+    },
+    "GlobalSettings": {
+      "title": "GlobalSettings",
+      "description": "Platform configuration controlled by admins.",
+      "type": "object",
+      "properties": {
+        "defaultCommissionRate": { "type": "number" },
+        "freeShippingThreshold": { "type": "number" },
+        "standardShippingFee": { "type": "number" },
+        "announcementText": { "type": "string" },
+        "maintenanceMode": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["defaultCommissionRate", "freeShippingThreshold", "standardShippingFee", "announcementText", "maintenanceMode", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{userId}": { "schema": { "$ref": "#/entities/AdminRecord" }, "description": "Admin role grants." },
+    "/users/{userId}": { "schema": { "$ref": "#/entities/UserProfile" }, "description": "User profiles." },
+    "/users/{userId}/addresses/{addressId}": { "schema": { "$ref": "#/entities/Address" }, "description": "User delivery addresses." },
+    "/users/{userId}/cart/{productId}": { "schema": { "$ref": "#/entities/CartItem" }, "description": "User shopping cart." },
+    "/users/{userId}/favorites/{productId}": { "schema": { "$ref": "#/entities/FavoriteItem" }, "description": "User favorite products." },
+    "/users/{userId}/recently_viewed/{productId}": { "schema": { "$ref": "#/entities/RecentlyViewed" }, "description": "Recently viewed products." },
+    "/users/{userId}/notifications/{notificationId}": { "schema": { "$ref": "#/entities/AppNotification" }, "description": "User notifications." },
+    "/categories/{categoryId}": { "schema": { "$ref": "#/entities/Category" }, "description": "Product categories." },
+    "/banners/{bannerId}": { "schema": { "$ref": "#/entities/Banner" }, "description": "Campaign hero banners." },
+    "/stores/{storeId}": { "schema": { "$ref": "#/entities/Store" }, "description": "Seller stores and applications." },
+    "/products/{productId}": { "schema": { "$ref": "#/entities/Product" }, "description": "Marketplace products." },
+    "/reviews/{reviewId}": { "schema": { "$ref": "#/entities/Review" }, "description": "Product reviews." },
+    "/orders/{orderId}": { "schema": { "$ref": "#/entities/Order" }, "description": "Marketplace orders." },
+    "/coupons/{couponId}": { "schema": { "$ref": "#/entities/Coupon" }, "description": "Promotional coupons." },
+    "/settings/{settingId}": { "schema": { "$ref": "#/entities/GlobalSettings" }, "description": "Marketplace settings." }
+  }
+}

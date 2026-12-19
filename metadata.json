@@ -1,0 +1,6 @@
+{
+  "name": "EzyYo",
+  "description": "EzyYo: Modern turuncu-beyaz çok satıcılı alışveriş pazaryeri",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
